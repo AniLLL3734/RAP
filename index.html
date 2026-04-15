@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BİR RAPÇİ OL - OYUNMABEDI</title>
+    <meta name="description" content="Türk Rap Kariyer Simülatörü - Underground'dan zirveye! OYUNMABEDI">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- WATERMARK -->
+    <div id="watermark">OYUNMABEDI</div>
+
+    <!-- ========== SPLASH SCREEN ========== -->
+    <div id="splash-screen" class="screen active">
+        <div class="splash-content">
+            <div class="splash-top-badge">🎤 TÜRK RAP KARİYER SİMÜLATÖRÜ 🎤</div>
+            <p class="splash-sunar">OYUNMABEDI SUNAR</p>
+            <h1 class="splash-title">BİR RAPÇİ OL</h1>
+            <p class="splash-tagline">Underground'dan Zirveye</p>
+            <button class="neon-btn pulse" onclick="showScreen('create-screen')">▶ BAŞLA</button>
+            <div class="splash-footer">
+                <a href="https://oyunmabedi.netlify.app" target="_blank" class="site-link">oyunmabedi.netlify.app</a>
+            </div>
+        </div>
+        <div class="splash-particles" id="particles"></div>
+    </div>
+
+    <!-- ========== CHARACTER CREATION ========== -->
+    <div id="create-screen" class="screen">
+        <div class="create-content">
+            <h2 class="section-title">KARAKTERİNİ YARAT</h2>
+            <div class="input-group">
+                <label for="player-name">Kendine Bir Mahlas (Lakap) Belirle:</label>
+                <input type="text" id="player-name" placeholder="MC adını yaz..." maxlength="20" oninput="checkCreateReady()">
+            </div>
+            <div class="style-select">
+                <label>Başlangıç Tarzını Seç:</label>
+                <div class="style-options">
+                    <button class="style-btn" data-style="boombox" onclick="selectStyle(this)">
+                        <span class="style-icon">🎧</span>
+                        <span class="style-name">BoomBap / OldSchool</span>
+                        <span class="style-desc">Lirik ağırlıklı, kafiye odaklı</span>
+                    </button>
+                    <button class="style-btn" data-style="drill" onclick="selectStyle(this)">
+                        <span class="style-icon">🔫</span>
+                        <span class="style-name">Drill</span>
+                        <span class="style-desc">Sert flow, karanlık beat'ler</span>
+                    </button>
+                    <button class="style-btn" data-style="trap" onclick="selectStyle(this)">
+                        <span class="style-icon">💎</span>
+                        <span class="style-name">Trap / Melodik</span>
+                        <span class="style-desc">Melodili, modern prodüksiyon</span>
+                    </button>
+                </div>
+            </div>
+            <button class="neon-btn" id="start-game-btn" onclick="startGame()" disabled>OYUNA BAŞLA</button>
+            <div class="create-load">
+                <p>Eski kayıt kodun var mı?</p>
+                <button class="text-btn" onclick="openLoadModal()">📂 Kayıt Yükle</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== MAIN GAME SCREEN ========== -->
+    <div id="game-screen" class="screen">
+        <!-- Stats Bar -->
+        <div id="stats-bar">
+            <div class="stat-item">
+                <span class="stat-label">📅 Hafta</span>
+                <span class="stat-value" id="stat-week">1</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">⭐ Şöhret</span>
+                <span class="stat-value neon-yellow" id="stat-fame">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">🤝 Saygı</span>
+                <span class="stat-value neon-green" id="stat-respect">10</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">💰 Para</span>
+                <span class="stat-value neon-orange" id="stat-money">500 ₺</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">🎵 Müzikalite</span>
+                <span class="stat-value neon-purple" id="stat-music">10</span>
+            </div>
+            <div class="stat-item ap-item">
+                <span class="stat-label">⚡ AP</span>
+                <span class="stat-value neon-cyan" id="stat-ap">2/2</span>
+            </div>
+        </div>
+
+        <!-- Player Info -->
+        <div id="player-bar">
+            <span id="player-display-name"></span>
+            <span id="player-display-style"></span>
+            <span id="player-level"></span>
+        </div>
+
+        <!-- Main Content -->
+        <div id="main-content">
+            <!-- Actions Panel (Left) -->
+            <div id="actions-panel">
+                <h3 class="panel-title">EYLEMLER</h3>
+
+                <div class="action-category">
+                    <h4 class="cat-title">📚 Eksik Kapat / Çalış</h4>
+                    <button class="action-btn" onclick="kafiyeCalis()" title="1 AP - Müzikalite artırır">📝 Kafiye Çalış</button>
+                    <button class="action-btn" onclick="partTimeIs()" title="1 AP - Para kazandırır, saygı düşürür">💼 Part-time Çalış</button>
+                    <button class="action-btn" onclick="beatSatinAl()" title="AP harcamaz, sadece para">🎵 Beat Satın Al</button>
+                </div>
+
+                <div class="action-category">
+                    <h4 class="cat-title">🎤 Prodüksiyon</h4>
+                    <button class="action-btn record-btn" onclick="kayitYap()" title="1 AP + Beat + Stüdyo parası gerekir">🎙️ Kayıt Yap (Parça Çıkar)</button>
+                    <div class="beat-counter">Beatlerim: <span id="beat-count">0</span></div>
+                </div>
+
+                <div class="action-category">
+                    <h4 class="cat-title">🌐 İletişim & Piyasa</h4>
+                    <button class="action-btn" onclick="showPiyasa()" title="1 AP - Rapçilerle iletişim kur">🤝 Piyasaya Karış</button>
+                    <button class="action-btn diss-btn" onclick="showDissSelect()" title="1 AP - Birine diss at">💀 Diss At</button>
+                </div>
+
+                <div class="action-category next-week-cat">
+                    <button class="action-btn next-week-btn" onclick="nextWeek()">⏭️ Sonraki Hafta</button>
+                </div>
+
+                <div class="action-category save-actions">
+                    <button class="action-btn save-btn" onclick="openSaveModal()">💾 Kaydet</button>
+                    <button class="action-btn load-btn" onclick="openLoadModal()">📂 Yükle</button>
+                </div>
+            </div>
+
+            <!-- Log Panel (Right) -->
+            <div id="log-panel">
+                <h3 class="panel-title">📜 OLAY KAYDI</h3>
+                <div id="log-messages"></div>
+            </div>
+        </div>
+
+        <!-- Game Footer -->
+        <div class="game-footer">
+            <a href="https://oyunmabedi.netlify.app" target="_blank" class="site-link">oyunmabedi.netlify.app</a>
+        </div>
+    </div>
+
+    <!-- ========== PIYASA OVERLAY ========== -->
+    <div id="piyasa-overlay" class="overlay">
+        <div class="overlay-content piyasa-content">
+            <button class="close-btn" onclick="closePiyasa()">✕</button>
+            <h2 class="section-title">🎤 PİYASA</h2>
+            <div class="piyasa-tabs">
+                <button class="tab-btn active" onclick="switchPiyasaTab('oldschool', this)">🎧 OldSchool Efsaneler</button>
+                <button class="tab-btn" onclick="switchPiyasaTab('newschool', this)">💎 NewSchool</button>
+            </div>
+            <div id="piyasa-list"></div>
+        </div>
+    </div>
+
+    <!-- ========== DISS TARGET SELECT ========== -->
+    <div id="diss-select-overlay" class="overlay">
+        <div class="overlay-content">
+            <button class="close-btn" onclick="closeDissSelect()">✕</button>
+            <h2 class="section-title">💀 KİME DİSS ATACAKSIN?</h2>
+            <div id="diss-targets"></div>
+        </div>
+    </div>
+
+    <!-- ========== DISS MINI-GAME ========== -->
+    <div id="diss-overlay" class="overlay">
+        <div class="overlay-content diss-game-content">
+            <h2 class="section-title diss-title">🎤 DİSS BATTLE 🎤</h2>
+            <p id="diss-target-name" class="diss-target"></p>
+            <div id="diss-setup-line" class="diss-line"></div>
+            <div id="diss-input-area" class="diss-input-area">
+                <label for="diss-input">Şimdi punch'ı sen koy (Son kısmı yaz):</label>
+                <input type="text" id="diss-input" placeholder="Punchline'ını yaz..." maxlength="120">
+                <button class="neon-btn" id="diss-submit-btn" onclick="submitDiss()">💥 GÖNDER!</button>
+            </div>
+            <div id="diss-progress" class="hidden">
+                <p class="analyzing-text">Piyasa tepkisi analiz ediliyor...</p>
+                <div class="progress-bar"><div class="progress-fill" id="diss-progress-fill"></div></div>
+            </div>
+            <div id="diss-result" class="hidden"></div>
+        </div>
+    </div>
+
+    <!-- ========== SAVE MODAL ========== -->
+    <div id="save-modal" class="overlay">
+        <div class="overlay-content save-content">
+            <button class="close-btn" onclick="closeSaveModal()">✕</button>
+            <h2 class="section-title">💾 OYUNU KAYDET</h2>
+            <p>Oyuna devam etmek için aşağıdaki kodu kopyala ve sakla:</p>
+            <div class="save-code-area">
+                <input type="text" id="save-code-output" readonly onclick="this.select()">
+                <button class="neon-btn" onclick="copySaveCode()">📋 Kopyala</button>
+            </div>
+            <p id="save-feedback" class="feedback hidden"></p>
+            <p class="save-note">💡 Tarayıcı localStorage'ına da otomatik kaydedildi.</p>
+        </div>
+    </div>
+
+    <!-- ========== LOAD MODAL ========== -->
+    <div id="load-modal" class="overlay">
+        <div class="overlay-content load-content">
+            <button class="close-btn" onclick="closeLoadModal()">✕</button>
+            <h2 class="section-title">📂 KAYIT YÜKLE</h2>
+            <p>Daha önce aldığın kayıt kodunu yapıştır:</p>
+            <div class="save-code-area">
+                <input type="text" id="load-code-input" placeholder="Kayıt kodunu buraya yapıştır...">
+                <button class="neon-btn" onclick="loadFromCode()">📥 Yükle</button>
+            </div>
+            <button class="text-btn" onclick="loadFromLocalStorage()" style="margin-top:10px;">🔄 Son Otomatik Kayıttan Yükle</button>
+            <p id="load-feedback" class="feedback hidden"></p>
+        </div>
+    </div>
+
+    <!-- ========== EVENT MODAL ========== -->
+    <div id="event-overlay" class="overlay">
+        <div class="overlay-content event-content">
+            <h2 id="event-title" class="section-title"></h2>
+            <p id="event-description"></p>
+            <div id="event-choices"></div>
+        </div>
+    </div>
+
+    <!-- ========== GAME OVER / WIN ========== -->
+    <div id="win-overlay" class="overlay">
+        <div class="overlay-content win-content">
+            <h2 class="section-title win-title">👑 EFSANE OLDUN! 👑</h2>
+            <p id="win-stats"></p>
+            <button class="neon-btn" onclick="closeWin()">Oynamaya Devam Et</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
