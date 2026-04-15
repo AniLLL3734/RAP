@@ -1,6 +1,6 @@
 # 🎤 BİR RAPÇİ OL - Türk Rap Kariyer Simülatörü
 
-![Proje Banner](banner.png)
+![Proje Banner](banner1.png)
 
 ## 🚀 Proje Hakkında
 **"BİR RAPÇİ OL"**, oyuncuların sıfırdan başlayarak Türk Rap dünyasında bir efsaneye dönüşmeye çalıştığı, strateji ve rol yapma unsurlarını barındıran kapsamlı bir tarayıcı tabanlı kariyer simülasyonudur.
